@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-235343-956E-LemosMouraRibasSilvaConsecutiveDavenport",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite group. Define its consecutive Davenport constant $C(G)$ as the least positive integer $\\ell$ such that every ordered sequence $g_1,\\ldots,g_k$ of elements of $G$ with $k\\ge \\ell$ has a nonempty contiguous block with ordered product one. In other words, there are indices $1\\le i\\le j\\le k$ with $g_i g_{i+1}\\cdots g_j=1$. The conjecture asserts that every finite group $G$ satisfies\n$$C(G)=|G|$$\nIs this true?",
+          "title": "Lemos–Moura–Ribas–Silva Conjecture 3.4 on the Consecutive Davenport Constant",
+          "value": "The conjecture gives the exact length threshold guaranteeing a nonempty consecutive product-one block in an arbitrary finite group. The proposed value depends only on the group order $|G|$, extending the abelian and metacyclic cases to all finite groups."
+        },
+        "zh": {
+          "statement": "设 $G$ 为有限群。定义连续 Davenport 常数 $C(G)$ 为满足以下性质的最小正整数 $\\ell$：$G$ 中任意长度为 $k\\ge \\ell$ 的有序序列 $g_1,\\ldots,g_k$ 都含有一个非空且按原顺序相乘为单位元的连续子序列。也就是说，存在指标 $1\\le i\\le j\\le k$，使得 $g_i g_{i+1}\\cdots g_j=1$。猜想对每个有限群 $G$ 都有\n$$C(G)=|G|$$\n该等式是否总成立？",
+          "title": "Lemos–Moura–Ribas–Silva 猜想 3.4：有限群的连续 Davenport 常数",
+          "value": "该猜想确定任意有限群中必然出现非空连续积为单位元的子序列所需的精确长度阈值。猜想认为该阈值仅取决于群的阶 $|G|$，从而将有限阿贝尔群和亚循环群的结论推广至所有有限群。"
+        }
+      },
+      "source": {
+        "authors": [
+          "A. Lemos",
+          "A. O. Moura",
+          "S. Ribas",
+          "A. T. Silva"
+        ],
+        "locator": "§3, Conjecture 3.4, printed and PDF p. 3.",
+        "path": "README.md",
+        "prior_credit": "Mondal, K. Paul and S. Paul established the upper bound cited as Lemma 2.1. Lemos, Moura, Ribas and Silva proved equality for finite abelian groups (Theorem 3.1), metacyclic groups (Theorem 3.2), and the indicated direct products (Corollary 3.3), and posed the unrestricted finite-group equality as Conjecture 3.4. The fixed TrureTuring theorem result proves the entire conjecture in Lean.",
+        "revision": "cb13cbe82f07fd71bf3f9181d2f6de313ae720d5",
+        "sha256": "bcc3dc416e3815a86e1ab37f473fbb3168f03fb7083d705841fb354f9a263c4d"
+      },
+      "state": "preparing",
+      "target_digest": "5e59716673b05209aae69fc355969c1344acefd0280670c1ef37e87546f3fb69"
+    }
+  }
 }
