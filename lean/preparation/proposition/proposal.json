@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$G$ is an arbitrary finite group, including noncommutative groups and the trivial group.",
+      "id": "finite-group-domain",
+      "lean_fragment": "∀ (G : Type) [Group G] [Finite G],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every ordered sequence $g_1,\\ldots,g_k$ of elements of $G$ with $k\\ge \\ell$",
+      "id": "ordered-sequence-and-length-guard",
+      "lean_fragment": "∀ S : List G, ℓ ≤ S.length →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "its consecutive Davenport constant $C(G)$ as the least positive integer $\\ell$ such that",
+      "id": "positive-least-threshold",
+      "lean_fragment": "sInf {ℓ : ℕ | 0 < ℓ ∧ ∀ S : List G, ℓ ≤ S.length →\n    LemosMouraRibasSilvaConsecutiveDavenport.HasConsecutiveProductOne S}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a nonempty contiguous block with ordered product one. In other words, there are indices $1\\le i\\le j\\le k$",
+      "id": "nonempty-contiguous-block",
+      "lean_fragment": "∃ T : List G, T ≠ [] ∧ T <:+: S",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $g_i g_{i+1}\\cdots g_j=1$.",
+      "id": "ordered-product-identity",
+      "lean_fragment": "T ≠ [] ∧ T <:+: S ∧ T.prod = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that every finite group $G$ satisfies\n$$C(G)=|G|$$",
+      "id": "universal-equality",
+      "lean_fragment": "LemosMouraRibasSilvaConsecutiveDavenport.C G = Nat.card G",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cb13cbe82f07fd71bf3f9181d2f6de313ae720d5",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the exact threshold as equality with group order. A list and its nonempty infix keep multiplication order explicit for noncommutative groups.",
+      "credit": "Lemos, Moura, Ribas and Silva posed Conjecture 3.4 and proved the abelian, metacyclic and specified direct-product cases. Their Lemma 2.1 cites Mondal, K. Paul and S. Paul for the general upper bound. TrureTuring supplies the pinned Lean proof of the entire conjecture.",
+      "motivation": "The consecutive Davenport constant asks for the exact positive length at which an identity product is forced in some contiguous block of every word over a finite group.",
+      "statement": "Let $G$ be a finite group. Define its consecutive Davenport constant $C(G)$ as the least positive integer $\\ell$ such that every ordered sequence $g_1,\\ldots,g_k$ of elements of $G$ with $k\\ge \\ell$ has a nonempty contiguous block with ordered product one. In other words, there are indices $1\\le i\\le j\\le k$ with $g_i g_{i+1}\\cdots g_j=1$. The conjecture asserts that every finite group $G$ satisfies\n$$C(G)=|G|$$\nIs this true?",
+      "title": "Lemos–Moura–Ribas–Silva Conjecture 3.4 on the Consecutive Davenport Constant"
+    },
+    "zh": {
+      "contribution": "形式化目标断言该阈值等于群的阶。Lean 用列表保留序列的原顺序，用非空连续子列表表示见证，因而覆盖非交换群。",
+      "credit": "Lemos、Moura、Ribas 与 Silva 提出猜想 3.4，并证明阿贝尔群、亚循环群及指定直积的情形。文中引理 2.1 引用 Mondal、K. Paul 与 S. Paul 的一般上界。TrureTuring 的固定 Lean 声明证明完整猜想。",
+      "motivation": "连续 Davenport 常数给出一个最小正长度阈值。有限群上达到该长度的任意有序序列都含有非空连续块，其按序相乘为单位元。",
+      "statement": "设 $G$ 为有限群。定义连续 Davenport 常数 $C(G)$ 为满足以下性质的最小正整数 $\\ell$：$G$ 中任意长度为 $k\\ge \\ell$ 的有序序列 $g_1,\\ldots,g_k$ 都含有一个非空且按原顺序相乘为单位元的连续子序列。也就是说，存在指标 $1\\le i\\le j\\le k$，使得 $g_i g_{i+1}\\cdots g_j=1$。猜想对每个有限群 $G$ 都有\n$$C(G)=|G|$$\n该等式是否总成立？",
+      "title": "Lemos–Moura–Ribas–Silva 猜想 3.4：有限群的连续 Davenport 常数"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-235343-956E-LemosMouraRibasSilvaConsecutiveDavenport",
+  "review_scope": {
+    "boundary_cases": "Singleton blocks and blocks at either endpoint are permitted. A block must be nonempty and a threshold positive. The trivial group is included and has threshold one.",
+    "correspondence": {
+      "conclusion": "The constant C G equals Nat.card G, the number of elements of that same finite group.",
+      "correspondence": "List G and the length guard retain all eligible words. A nonempty infix with product one captures the interval and identity condition. The natural infimum represents the minimum because the general upper bound gives an admissible positive length.",
+      "definitions": "Section 2 on pages 1–2 defines ordered words and inclusive contiguous intervals, uses ordered multiplication, and defines the least positive threshold for all lengths at or above it. Weight one specializes the weighted ordered product to the ordinary ordered product.",
+      "hypotheses": "The conjecture assumes a finite group, captured by Group G and Finite G, and uses the unweighted specialization in Section 3.",
+      "reviewer": "site-review-3gL-jylZ1w5oAp2XGWhx3x3ja3pO0berPEuJwU0Nhsw",
+      "scope": "The equality covers all finite groups up to transport of structure to a finite carrier in Type. The paper proves finite abelian, metacyclic and specified direct-product cases, and states the full equality as Conjecture 3.4.",
+      "source_statement": "Section 3, Conjecture 3.4, printed and PDF page 3 of arXiv:2404.11312v1 asserts that every finite group G has C(G) = |G|."
+    },
+    "dependencies": "The target uses Mathlib groups, finiteness, list infix, ordered product, list length, natural infimum and cardinality. The solution imports a pinned theorem with the same statement and definitions.",
+    "domains": "The outer binder uses Type with Group and Finite, and the inner domain is List G with natural lengths. Every abstract finite group can be represented on Fin n by transport preserving the products of words and the group order.",
+    "nonvacuity": "Finite group order is positive and Lemma 2.1 supplies a block for every word of length at least that order, so the admissible set is nonempty. For any positive length there are words over the group.",
+    "preparer": "site-publication-cb13cbe82f07fd71bf3f9181d2f6de313ae720d5",
+    "reviewer": "site-review-3gL-jylZ1w5oAp2XGWhx3x3ja3pO0berPEuJwU0Nhsw",
+    "source_sha256": "bcc3dc416e3815a86e1ab37f473fbb3168f03fb7083d705841fb354f9a263c4d",
+    "target_digest": "5e59716673b05209aae69fc355969c1344acefd0280670c1ef37e87546f3fb69"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "A. Lemos",
+      "A. O. Moura",
+      "S. Ribas",
+      "A. T. Silva"
+    ],
+    "locator": "§3, Conjecture 3.4, printed and PDF p. 3.",
+    "path": "README.md",
+    "prior_credit": "Mondal, K. Paul and S. Paul established the upper bound cited as Lemma 2.1. Lemos, Moura, Ribas and Silva proved equality for finite abelian groups (Theorem 3.1), metacyclic groups (Theorem 3.2), and the indicated direct products (Corollary 3.3), and posed the unrestricted finite-group equality as Conjecture 3.4. The fixed TrureTuring theorem result proves the entire conjecture in Lean.",
+    "revision": "cb13cbe82f07fd71bf3f9181d2f6de313ae720d5",
+    "sha256": "bcc3dc416e3815a86e1ab37f473fbb3168f03fb7083d705841fb354f9a263c4d"
+  },
+  "source_digest": "bcc3dc416e3815a86e1ab37f473fbb3168f03fb7083d705841fb354f9a263c4d",
+  "sources": {
+    "README.md": {
+      "sha256": "bcc3dc416e3815a86e1ab37f473fbb3168f03fb7083d705841fb354f9a263c4d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A list has a nonempty contiguous block with ordered product one. -/\ndef LemosMouraRibasSilvaConsecutiveDavenport.HasConsecutiveProductOne\n    {G : Type*} [Monoid G] (S : List G) : Prop :=\n  ∃ T : List G, T ≠ [] ∧ T <:+: S ∧ T.prod = 1\n\n/-- The least positive length threshold for a consecutive product-one subsequence. -/\nnoncomputable def LemosMouraRibasSilvaConsecutiveDavenport.C\n    (G : Type*) [Monoid G] : ℕ :=\n  sInf {ℓ : ℕ | 0 < ℓ ∧ ∀ S : List G, ℓ ≤ S.length →\n    LemosMouraRibasSilvaConsecutiveDavenport.HasConsecutiveProductOne S}\n\n/-- Conjecture 3.4 of Lemos, Moura, Ribas and Silva (arXiv:2404.11312v1). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type) [Group G] [Finite G],\n    LemosMouraRibasSilvaConsecutiveDavenport.C G = Nat.card G\n",
+    "state": "preparing",
+    "target_digest": "5e59716673b05209aae69fc355969c1344acefd0280670c1ef37e87546f3fb69"
+  },
+  "target_id": "proposition"
+}
