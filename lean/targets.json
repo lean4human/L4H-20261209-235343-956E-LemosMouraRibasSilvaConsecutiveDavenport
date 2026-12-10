@@ -24,6 +24,30 @@
           "value": "该猜想确定任意有限群中必然出现非空连续积为单位元的子序列所需的精确长度阈值。猜想认为该阈值仅取决于群的阶 $|G|$，从而将有限阿贝尔群和亚循环群的结论推广至所有有限群。"
         }
       },
+      "review": {
+        "boundary_cases": "Singleton blocks and blocks at either endpoint are permitted. A block must be nonempty and a threshold positive. The trivial group is included and has threshold one.",
+        "correspondence": {
+          "conclusion": "The constant C G equals Nat.card G, the number of elements of that same finite group.",
+          "correspondence": "List G and the length guard retain all eligible words. A nonempty infix with product one captures the interval and identity condition. The natural infimum represents the minimum because the general upper bound gives an admissible positive length.",
+          "definitions": "Section 2 on pages 1–2 defines ordered words and inclusive contiguous intervals, uses ordered multiplication, and defines the least positive threshold for all lengths at or above it. Weight one specializes the weighted ordered product to the ordinary ordered product.",
+          "hypotheses": "The conjecture assumes a finite group, captured by Group G and Finite G, and uses the unweighted specialization in Section 3.",
+          "reviewer": "site-review-3gL-jylZ1w5oAp2XGWhx3x3ja3pO0berPEuJwU0Nhsw",
+          "scope": "The equality covers all finite groups up to transport of structure to a finite carrier in Type. The paper proves finite abelian, metacyclic and specified direct-product cases, and states the full equality as Conjecture 3.4.",
+          "source_statement": "Section 3, Conjecture 3.4, printed and PDF page 3 of arXiv:2404.11312v1 asserts that every finite group G has C(G) = |G|."
+        },
+        "dependencies": "The target uses Mathlib groups, finiteness, list infix, ordered product, list length, natural infimum and cardinality. The solution imports a pinned theorem with the same statement and definitions.",
+        "domains": "The outer binder uses Type with Group and Finite, and the inner domain is List G with natural lengths. Every abstract finite group can be represented on Fin n by transport preserving the products of words and the group order.",
+        "evidence": {
+          "audit_sha256": "c50fbce3d81ac5d9f7b48ada430e64c6068b17ebb306a4573f88cd7b198a6d4d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c741b74e10a06cec39a272a2672547ecccd2af949e299b48985d6162d60c74a4"
+        },
+        "nonvacuity": "Finite group order is positive and Lemma 2.1 supplies a block for every word of length at least that order, so the admissible set is nonempty. For any positive length there are words over the group.",
+        "preparer": "site-publication-cb13cbe82f07fd71bf3f9181d2f6de313ae720d5",
+        "reviewer": "site-review-3gL-jylZ1w5oAp2XGWhx3x3ja3pO0berPEuJwU0Nhsw",
+        "source_sha256": "bcc3dc416e3815a86e1ab37f473fbb3168f03fb7083d705841fb354f9a263c4d",
+        "target_digest": "5e59716673b05209aae69fc355969c1344acefd0280670c1ef37e87546f3fb69"
+      },
       "source": {
         "authors": [
           "A. Lemos",
@@ -37,7 +61,7 @@
         "revision": "cb13cbe82f07fd71bf3f9181d2f6de313ae720d5",
         "sha256": "bcc3dc416e3815a86e1ab37f473fbb3168f03fb7083d705841fb354f9a263c4d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5e59716673b05209aae69fc355969c1344acefd0280670c1ef37e87546f3fb69"
     }
   }
