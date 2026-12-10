@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The group identity inhabits the carrier. Both the trivial group and finite noncommutative groups qualify.",
+      "clause": "finite-group-domain",
+      "conclusion": "The equality is asserted for each eligible group using that group’s own list products and cardinality.",
+      "definitions": "Group supplies the multiplicative structure and Finite concerns the number of elements of its carrier.",
+      "dependencies": "Mathlib provides Group, Finite and Nat.card. Group supplies the Monoid structures used in the two local definitions.",
+      "hypotheses": "Every finite multiplicative group qualifies. The declaration requires neither commutativity nor metacyclicity.",
+      "nonvacuity": "The trivial group instantiates the outer quantifier and its one-entry identity word provides a witness to the block condition.",
+      "quantifiers": "The outer binder ranges over every carrier equipped with a group structure and a proof of finiteness.",
+      "scope_and_credit": "Conjecture 3.4 on page 3 is the four authors’ unrestricted finite-group conjecture. A finite group in any larger universe may be transported to Fin n along a bijection preserving the transported group operations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty list falls below every positive candidate. A length equal to the candidate passes the guard.",
+      "clause": "ordered-sequence-and-length-guard",
+      "conclusion": "Every list passing the length test must contain a witness to the consecutive product-one predicate.",
+      "definitions": "A list stores entries in position order and permits repetitions. Its length is the integer k of the manuscript.",
+      "dependencies": "The threshold definition uses Mathlib’s List and natural order, and calls the local consecutive block predicate.",
+      "hypotheses": "The implication tests every word of length at least the positive candidate, including length exactly equal to it.",
+      "nonvacuity": "There are words of every natural length because the group identity can be repeated as often as needed.",
+      "quantifiers": "For each candidate threshold, the condition checks every list over the given group whose length reaches that candidate.",
+      "scope_and_credit": "Section 2 on pages 1–2 specifies ordered sequences and the at-least threshold in the authors’ notation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is excluded. The trivial group has an admissible threshold of one and has no smaller positive candidate.",
+      "clause": "positive-least-threshold",
+      "conclusion": "Equality with group order requires admissibility of that order and the exclusion of every smaller positive candidate.",
+      "definitions": "The infimum of a nonempty set of natural numbers is its least element. The set collects exactly the admissible lengths.",
+      "dependencies": "The target uses the natural-number infimum and the local list predicate. Lemma 2.1 justifies existence of the source threshold for finite groups.",
+      "hypotheses": "Each candidate is positive and guarantees a block for every list whose length reaches the candidate.",
+      "nonvacuity": "Group order is positive. Lemma 2.1 guarantees a block at that order and beyond, so the admissible set is nonempty.",
+      "quantifiers": "The infimum ranges over all positive natural lengths satisfying the universal condition for lists over the fixed group.",
+      "scope_and_credit": "Section 2, page 2 defines the constant and credits the upper bound in Lemma 2.1 to Mondal, K. Paul and S. Paul.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Either surrounding list may be empty, so the block can touch an endpoint or be the entire list. Equal indices permit a singleton.",
+      "clause": "nonempty-contiguous-block",
+      "conclusion": "The witness is an actual contiguous block of S and its inclusive endpoints satisfy the manuscript’s one-based bounds.",
+      "definitions": "List infix specifies a prefix followed by the witness followed by a suffix. The inequality T ≠ [] makes the interval nonempty.",
+      "dependencies": "Mathlib’s List infix and list inequality supply contiguity and nonemptiness. They encode the same inclusive indexing condition.",
+      "hypotheses": "The block occurs in the same list S and retains every entry between its endpoints in the original order.",
+      "nonvacuity": "The empty list would have product one by convention. Excluding it makes the condition substantive, and the singleton identity is an admissible witness.",
+      "quantifiers": "Each list reaching the threshold has an existentially chosen witness block, corresponding to a pair of endpoints in that list.",
+      "scope_and_credit": "Section 2, page 1 defines ordered subsequences by inclusive intervals. Lemma 2.1 on page 2 uses the same indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton qualifies exactly when its entry is the identity. The predicate excludes the empty product.",
+      "clause": "ordered-product-identity",
+      "conclusion": "The product of the witness block equals the group identity, as required by the unweighted condition.",
+      "definitions": "List.prod multiplies entries in list order. With the singleton weight set {1}, every group entry is raised to exponent one.",
+      "dependencies": "The predicate uses Mathlib’s ordered List.prod and the monoid identity, which Group supplies in the conjecture.",
+      "hypotheses": "The ambient group supplies the multiplication and identity. The product retains the order of entries for noncommutative groups.",
+      "nonvacuity": "The one-entry identity word has a witness. The one-entry word of a nonidentity element has no witness.",
+      "quantifiers": "The equality constrains the same existential block that witnesses both nonemptiness and contiguity.",
+      "scope_and_credit": "Section 2 on pages 1–2 gives ordered products and the singleton weight convention. Section 3 uses that unweighted case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the trivial group it gives threshold one. For every noncommutative finite group it uses the same ordered-product equality.",
+      "clause": "universal-equality",
+      "conclusion": "The target states the positive equality C(G) = |G|, and proving it resolves the question in the direction posed.",
+      "definitions": "C is the least positive universal threshold. Nat.card G counts the elements of the finite group carrier.",
+      "dependencies": "The target depends on Mathlib and the local definitions. The solution invokes the fixed upstream result after unfolding corresponding definitions.",
+      "hypotheses": "The claim applies to any multiplicative finite group under the unweighted block definition fixed in Section 2.",
+      "nonvacuity": "The order is positive and Lemma 2.1 supplies an admissible length. The equality additionally excludes smaller positive candidates.",
+      "quantifiers": "The equality lies inside the binder over every finite group, with both sides computed using that same group.",
+      "scope_and_credit": "The four authors posed the general equality after the special cases in Section 3. The pinned TrureTuring declaration supplies the complete Lean proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c741b74e10a06cec39a272a2672547ecccd2af949e299b48985d6162d60c74a4",
+  "repository": "lean4human/L4H-20261209-235343-956E-LemosMouraRibasSilvaConsecutiveDavenport",
+  "reviewer_operation": "site-review-3gL-jylZ1w5oAp2XGWhx3x3ja3pO0berPEuJwU0Nhsw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses account for the finite-group quantifier, ordered lists with the inclusive length guard, the least positive threshold, nonempty contiguous witnesses, their ordered product equal to the identity at weight one, and equality with group order. Section 2 on pages 1–2 gives the definitions and Lemma 2.1 ensures there is an admissible threshold. Section 3 on page 3 asserts the complete equality. The frozen statement, its assumptions and both decoded language versions preserve every obligation.",
+  "source_digest": "bcc3dc416e3815a86e1ab37f473fbb3168f03fb7083d705841fb354f9a263c4d",
+  "target_id": "proposition"
+}
